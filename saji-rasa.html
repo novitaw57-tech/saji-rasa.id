@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saji Rasa — Rasa Nikmat, Harga Hemat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3E7;
+    --paper-dim:#F3E8D8;
+    --ink:#241C15;
+    --ink-soft:#5B4F42;
+    --chili:#C6362B;
+    --chili-dark:#9E2A21;
+    --turmeric:#E3A008;
+    --teal:#1F6F6B;
+    --line:#D8C7AA;
+    --white:#FFFDF9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Anton', sans-serif; letter-spacing:.5px;}
+  .mono{font-family:'Space Mono', monospace;}
+
+  a{color:inherit;}
+
+  /* ---------- perforated divider (signature motif) ---------- */
+  .perforate{
+    height:22px;
+    background:
+      radial-gradient(circle at 12px 12px, var(--paper) 7px, transparent 7.5px) repeat-x;
+    background-size:24px 24px;
+    background-position:top center;
+  }
+  .perforate.on-ink{
+    background:
+      radial-gradient(circle at 12px 12px, var(--ink) 7px, transparent 7.5px) repeat-x;
+    background-size:24px 24px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.6rem;
+    letter-spacing:1px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:30px;height:30px;flex-shrink:0;}
+  .wa-btn{
+    background:var(--chili);
+    color:var(--white);
+    padding:11px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:.92rem;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    box-shadow:0 3px 0 var(--chili-dark);
+    transition:transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .wa-btn:hover{transform:translateY(2px); box-shadow:0 1px 0 var(--chili-dark);}
+  .wa-btn svg{width:16px;height:16px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:76px 6vw 60px;
+    overflow:hidden;
+    background:
+      repeating-linear-gradient(135deg, rgba(198,54,43,.05) 0 2px, transparent 2px 26px);
+  }
+  .hero-inner{
+    max-width:900px; margin:0 auto; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:22px;
+  }
+  .stamp{
+    border:3px solid var(--chili);
+    color:var(--chili);
+    padding:8px 22px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transform:rotate(-6deg);
+    display:inline-block;
+    animation:stampIn .6s cubic-bezier(.2,1.4,.5,1) both;
+  }
+  @keyframes stampIn{
+    from{opacity:0; transform:rotate(-6deg) scale(1.6);}
+    to{opacity:1; transform:rotate(-6deg) scale(1);}
+  }
+  h1.display{
+    font-size:clamp(2.2rem, 6vw, 4.2rem);
+    line-height:1.05;
+    max-width:14ch;
+  }
+  h1 .accent{color:var(--chili);}
+  .hero p.lead{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:6px;}
+  .btn-outline{
+    border:2px solid var(--ink);
+    padding:12px 24px;
+    border-radius:999px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 6vw;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:8px;
+  }
+  .eyebrow::before{content:""; width:26px; height:2px; background:var(--teal); display:inline-block;}
+  h2.display{font-size:clamp(1.7rem,4vw,2.5rem); margin-bottom:6px;}
+
+  /* ---------- hot picks ---------- */
+  .picks{background:var(--ink); color:var(--paper);}
+  .picks .eyebrow{color:var(--turmeric);}
+  .picks .eyebrow::before{background:var(--turmeric);}
+  .picks-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:14px;
+    margin-top:34px;
+  }
+  .pick-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:22px 16px 18px;
+    position:relative;
+    border-top:5px solid var(--chili);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .pick-card::before{
+    content:"";
+    position:absolute; top:-9px; left:16px;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--ink);
+  }
+  .pick-card:hover{transform:translateY(-4px) rotate(-1deg); box-shadow:0 10px 18px rgba(0,0,0,.35);}
+  .pick-card svg{width:26px;height:26px; color:var(--chili); margin-bottom:10px;}
+  .pick-card .name{font-weight:700; font-size:1rem; line-height:1.3;}
+
+  /* ---------- menu (receipt style) ---------- */
+  .menu-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .receipt{
+    background:var(--white);
+    border:2px dashed var(--line);
+    border-radius:6px;
+    padding:26px 26px 20px;
+    position:relative;
+  }
+  .receipt-head{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:2px solid var(--ink);
+  }
+  .receipt-head svg{width:24px;height:24px; color:var(--chili);}
+  .receipt-head h3{font-family:'Anton'; font-size:1.3rem; letter-spacing:.5px;}
+  .menu-row{
+    display:flex; align-items:baseline; gap:8px;
+    padding:7px 0;
+  }
+  .menu-row .name{white-space:nowrap; font-weight:600; font-size:.95rem;}
+  .menu-row .dots{
+    flex:1; border-bottom:2px dotted var(--line);
+    transform:translateY(-5px);
+    min-width:20px;
+  }
+  .menu-row .price{
+    white-space:nowrap; font-size:.9rem; font-weight:700; color:var(--chili-dark);
+  }
+
+  /* ---------- paket hemat highlight ---------- */
+  .paket .receipt{border-color:var(--turmeric); background:#FFFBF0;}
+  .paket .receipt-head{border-bottom-color:var(--turmeric);}
+  .paket .receipt-head svg{color:var(--turmeric);}
+  .paket .name{max-width:70%;}
+
+  /* ---------- CTA footer ---------- */
+  .cta-footer{
+    background:var(--chili);
+    color:var(--white);
+    text-align:center;
+    padding:64px 6vw 40px;
+  }
+  .cta-footer h2{font-size:clamp(1.6rem,4.5vw,2.4rem); margin-bottom:14px;}
+  .cta-footer p.tagline{
+    font-style:italic; opacity:.9; max-width:38ch; margin:0 auto 28px;
+    font-size:1rem;
+  }
+  .wa-big{
+    background:var(--ink);
+    color:var(--white);
+    padding:16px 34px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:1.05rem;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    box-shadow:0 4px 0 #000;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .wa-big:hover{transform:translateY(3px); box-shadow:0 1px 0 #000;}
+  .wa-big svg{width:20px;height:20px;}
+  .fine{margin-top:30px; font-size:.78rem; opacity:.75; font-family:'Space Mono',monospace;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    .picks-grid{grid-template-columns:repeat(2,1fr);}
+    .menu-wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    header{padding:16px 5vw;}
+    .logo{font-size:1.25rem;}
+    section{padding:48px 5vw;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamp, .pick-card, .wa-btn, .wa-big{animation:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8"/><path d="M4 12c0 2 1 3 3 3s3-1 3-3-1-3-3-3-3 1-3 3Z"/></svg>
+    SAJI RASA
+  </div>
+  <a class="wa-btn" href="https://wa.me/6283166819602" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9.3 9.4 7.9 9.2 7.3 9 6.7 8.8 6.8 8.6 6.8h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12 8.2 8.2 0 0 1 12 20.2Z"/></svg>
+    Pesan via WA
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="stamp">Buka Setiap Hari</span>
+    <h1 class="display">RASA NIKMAT, HARGA <span class="accent">HEMAT</span>, SEMUA ADA DI SAJI RASA</h1>
+    <p class="lead">Baso aci pedas nampol, burger juicy, sampai kopi kekinian — semua ada di satu meja. Racikan rumahan buat kamu dan keluarga, harga bersahabat buat kantong harian.</p>
+    <div class="hero-ctas">
+      <a class="wa-btn" href="https://wa.me/6283166819602" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/></svg>
+        Pesan Sekarang
+      </a>
+      <a class="btn-outline" href="#menu-makanan">Lihat Menu</a>
+    </div>
+  </div>
+</section>
+<div class="perforate"></div>
+
+<section class="picks">
+  <div class="eyebrow">Favorit Keluarga</div>
+  <h2 class="display">Makanan &amp; Minuman Paling Diburu</h2>
+  <div class="picks-grid">
+
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 3-2 3-2 6a2 2 0 0 0 4 0c0-1-1-2-1-3"/><path d="M4 11h16a1 1 0 0 1 1 1c0 5-4 9-9 9s-9-4-9-9a1 1 0 0 1 1-1Z"/></svg>
+      <div class="name">Baso Aci Original</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 3-2 3-2 6a2 2 0 0 0 4 0c0-1-1-2-1-3"/><path d="M4 11h16a1 1 0 0 1 1 1c0 5-4 9-9 9s-9-4-9-9a1 1 0 0 1 1-1Z"/><path d="M6 11c0-2 3-3 6-3s6 1 6 3"/></svg>
+      <div class="name">Baso Aci Creamy</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 3-2 3-2 6a2 2 0 0 0 4 0c0-1-1-2-1-3"/><path d="M4 11h16a1 1 0 0 1 1 1c0 5-4 9-9 9s-9-4-9-9a1 1 0 0 1 1-1Z"/><circle cx="9" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="13" cy="16" r=".8" fill="currentColor" stroke="none"/><circle cx="16" cy="13" r=".8" fill="currentColor" stroke="none"/></svg>
+      <div class="name">Pedesan Baso</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2Z"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M4 15h16l-1 3H5l-1-3Z"/></svg>
+      <div class="name">Burger Mix Platter</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="9" rx="1.5"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>
+      <div class="name">Chicken Steak</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10a5 5 0 0 1 10 0v3H7v-3Z"/><path d="M6 13h12l-1 4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2l-1-4Z"/><path d="M12 3v2"/></svg>
+      <div class="name">Pink Lava</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9h9v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V9Z"/><path d="M15 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/></svg>
+      <div class="name">Ice Coffee Gula Aren</div>
+    </div>
+    <div class="pick-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10a5 5 0 0 1 10 0v3H7v-3Z"/><path d="M6 13h12l-1 4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2l-1-4Z"/></svg>
+      <div class="name">Manggo Yakult</div>
+    </div>
+
+  </div>
+</section>
+<div class="perforate on-ink"></div>
+
+<section id="menu-makanan">
+  <div class="eyebrow">Kwitansi Menu</div>
+  <h2 class="display">Yang Bisa Kamu Pesan</h2>
+  <div class="menu-wrap" style="margin-top:36px;">
+
+    <div class="receipt">
+      <div class="receipt-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a1 1 0 0 1 1 1c0 5-4 9-9 9s-9-4-9-9a1 1 0 0 1 1-1Z"/><path d="M12 2c1 3-2 3-2 6a2 2 0 0 0 4 0c0-1-1-2-1-3"/></svg>
+        <h3>Makanan</h3>
+      </div>
+      <div class="menu-row"><span class="name">Baso Aci Original</span><span class="dots"></span><span class="price mono">8K</span></div>
+      <div class="menu-row"><span class="name">Baso Aci Creamy</span><span class="dots"></span><span class="price mono">13K</span></div>
+      <div class="menu-row"><span class="name">Cireng Banjur</span><span class="dots"></span><span class="price mono">9K</span></div>
+      <div class="menu-row"><span class="name">Pedesan Baso</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Kentang Goreng</span><span class="dots"></span><span class="price mono">10K</span></div>
+      <div class="menu-row"><span class="name">Chicken Steak</span><span class="dots"></span><span class="price mono">25K</span></div>
+      <div class="menu-row"><span class="name">Beef Steak</span><span class="dots"></span><span class="price mono">28K</span></div>
+      <div class="menu-row"><span class="name">Burger Mix Platter</span><span class="dots"></span><span class="price mono">20K</span></div>
+      <div class="menu-row"><span class="name">Beef Burger</span><span class="dots"></span><span class="price mono">16K</span></div>
+      <div class="menu-row"><span class="name">Chicken Burger</span><span class="dots"></span><span class="price mono">13K</span></div>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10a5 5 0 0 1 10 0v3H7v-3Z"/><path d="M6 13h12l-1 4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2l-1-4Z"/></svg>
+        <h3>Minuman</h3>
+      </div>
+      <div class="menu-row"><span class="name">Pink Lava</span><span class="dots"></span><span class="price mono">10K</span></div>
+      <div class="menu-row"><span class="name">Choco Lava</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Choco Mint</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Ice Milo</span><span class="dots"></span><span class="price mono">10K</span></div>
+      <div class="menu-row"><span class="name">Soy Milk</span><span class="dots"></span><span class="price mono">10K</span></div>
+      <div class="menu-row"><span class="name">Soy Gula Aren</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Matcha Soy Milk</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Manggo Yakult</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Strawberry Yakult</span><span class="dots"></span><span class="price mono">12K</span></div>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9h9v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V9Z"/><path d="M15 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/></svg>
+        <h3>Coffee Series</h3>
+      </div>
+      <div class="menu-row"><span class="name">Coffee Caramel</span><span class="dots"></span><span class="price mono">13K</span></div>
+      <div class="menu-row"><span class="name">Coffee Gula Aren</span><span class="dots"></span><span class="price mono">12K</span></div>
+      <div class="menu-row"><span class="name">Coffee Butterscotch</span><span class="dots"></span><span class="price mono">13K</span></div>
+      <div class="menu-row"><span class="name">Coffee Milo</span><span class="dots"></span><span class="price mono">13K</span></div>
+      <div class="menu-row"><span class="name">Coffee Latte</span><span class="dots"></span><span class="price mono">11K</span></div>
+      <div class="menu-row"><span class="name">Americano</span><span class="dots"></span><span class="price mono">10K</span></div>
+      <div class="menu-row"><span class="name">Long Black</span><span class="dots"></span><span class="price mono">11K</span></div>
+      <div class="menu-row"><span class="name">Dalgona Coffee</span><span class="dots"></span><span class="price mono">12K</span></div>
+    </div>
+
+    <div class="receipt paket">
+      <div class="receipt-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        <h3>Paket Hemat</h3>
+      </div>
+      <div class="menu-row"><span class="name">Baso Aci Original + Pink Lava</span><span class="dots"></span><span class="price mono">17K</span></div>
+      <div class="menu-row"><span class="name">Chicken Burger + Sticky Milk</span><span class="dots"></span><span class="price mono">22K</span></div>
+      <div class="menu-row"><span class="name">Pedesan Baso + Ice Milo</span><span class="dots"></span><span class="price mono">20K</span></div>
+      <div class="menu-row"><span class="name">Chicken Steak + Pink Lava</span><span class="dots"></span><span class="price mono">35K</span></div>
+      <div class="menu-row"><span class="name">Kentang Goreng + Soy Milk</span><span class="dots"></span><span class="price mono">18K</span></div>
+      <div class="menu-row"><span class="name">Kentang Goreng + Ice Coffee Gula Aren</span><span class="dots"></span><span class="price mono">20K</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-footer">
+  <h2 class="display">Laper? Tinggal Chat.</h2>
+  <p class="tagline">"Rasa Nikmat, Harga Hemat, Semua Ada di Saji Rasa"</p>
+  <a class="wa-big" href="https://wa.me/6283166819602" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/></svg>
+    WA 0831-6681-9602
+  </a>
+  <div class="fine">© SAJI RASA — Makanan &amp; Minuman Favorit Keluarga</div>
+</section>
+
+</body>
+</html>
